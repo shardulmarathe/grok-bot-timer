@@ -465,7 +465,7 @@ body[data-state="done"] .sub { opacity: 0; }
 
 .end-actions, .transport {
   display: flex;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   justify-content: center;
   align-items: center;
   gap: 8px;
@@ -486,15 +486,26 @@ body[data-state="done"] .sub { opacity: 0; }
 }
 
 .pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
+  height: var(--ctrl);
   min-height: var(--ctrl);
   min-width: var(--ctrl);
-  padding: clamp(8px, 1vh, 12px) clamp(14px, 2vmin, 24px);
+  padding: 0 clamp(14px, 2vmin, 24px);
+  font-family: inherit;
   font-size: clamp(15px, 1.7vmin, 22px);
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
+  transform: none;
 }
 
 .pill.primary {
@@ -502,6 +513,12 @@ body[data-state="done"] .sub { opacity: 0; }
   color: var(--primary-ink);
   border-color: transparent;
   min-width: 112px;
+}
+
+.transport .pill {
+  align-self: center;
+  margin: 0;
+  transform: none;
 }
 
 .pill[aria-pressed="true"] { border-color: var(--ink); }
@@ -518,6 +535,11 @@ body[data-mode="stopwatch"][data-state="paused"] #lap,
 body[data-mode="stopwatch"][data-state="running"] #watch-reset,
 body[data-mode="stopwatch"][data-state="paused"] #watch-reset {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  margin: 0;
+  transform: none;
 }
 
 #lap-wrap { width: min(100%, 22rem); }
